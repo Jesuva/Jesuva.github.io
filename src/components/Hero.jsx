@@ -59,7 +59,8 @@ export default function Hero({ onOpenSystem }) {
           <motion.div className="hero__role-row" variants={fadeUp} initial="hidden" animate="show" custom={0.16}>
             <span className="hero__role-label">{profile.role}</span>
             <span className="hero__craft">
-              building <span className="hero__typed">{typed}</span>
+              <span className="hero__craft-kicker">building</span>
+              <span className="hero__typed">{typed}</span>
               <span className="hero__cursor" aria-hidden="true" />
             </span>
           </motion.div>

@@ -461,12 +461,10 @@ img { max-width: 100%; display: block; }
   color: var(--text-primary);
 }
 
-.hero__craft { color: var(--text-secondary); }
-
 .hero__role-row {
   margin-top: 20px;
   font-family: var(--font-mono);
-  font-size: clamp(15px, 2vw, 18px);
+  font-size: clamp(14px, 1.5vw, 17px);
   color: var(--text-secondary);
 }
 
@@ -477,12 +475,23 @@ img { max-width: 100%; display: block; }
 }
 
 .hero__craft {
-  display: block;
-  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0.45em;
+  margin-top: 8px;
+  max-width: 100%;
+  white-space: nowrap;
+  line-height: 1.4;
+  min-height: 1.4em;
+  color: var(--text-secondary);
 }
+
+.hero__craft-kicker { flex: 0 0 auto; }
 
 .hero__typed {
   color: var(--accent);
+  white-space: nowrap;
 }
 
 .hero__cursor {
