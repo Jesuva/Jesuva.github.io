@@ -1,4 +1,5 @@
 import { profile } from '../data/content';
+import { layer } from '../data/layers';
 import { useReveal } from '../hooks/useReveal';
 import SectionHeading from './SectionHeading';
 
@@ -17,7 +18,11 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <SectionHeading eyebrow="01 · about" title="I make growing systems stop breaking." />
+        <SectionHeading
+          eyebrow={layer('about').eyebrow}
+          title="I make growing systems stop breaking."
+          sub="Five years on notification platforms, frontend performance, and AI tools used in production."
+        />
 
         <div className="about__grid">
           <p ref={textRef} data-visible={textVisible} className="reveal about__text">

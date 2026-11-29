@@ -13,15 +13,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/jesuva',
   medium: 'https://medium.com/@jesuva',
   summary:
-    'I design and scale high-availability systems. The notifications platform behind this page moves 2 million messages a day at 99.9% uptime, next to the frontend performance work and AI tooling that keep that kind of growth shippable.',
-  status: {
-    label: 'OPERATIONAL',
-    uptime: '99.9%',
-    throughput: 2000000,
-    throughputLabel: 'messages / day',
-    latencyMs: 42,
-    lastDeploy: 'Notification Service'
-  }
+    'I design and scale high-availability systems. The notifications platform behind this page moves 2 million messages a day at 99.9% uptime, next to the frontend performance work and AI tooling that keep that kind of growth shippable.'
 };
 
 export const experience = [
@@ -154,6 +146,20 @@ export const systems = [
 ];
 
 export const FEATURED_COUNT = 3;
+
+export function tagMatches(tag, focus) {
+  if (!focus?.length) return false;
+  const needle = tag.toLowerCase();
+  return focus.some((item) => {
+    const hay = item.toLowerCase();
+    return hay === needle || hay.includes(needle) || needle.includes(hay);
+  });
+}
+
+export function systemsForFocus(focus) {
+  if (!focus?.length) return [];
+  return systems.filter((system) => system.tags.some((tag) => tagMatches(tag, focus)));
+}
 
 export const skills = [
   { category: 'Languages', items: ['Java', 'JavaScript', 'TypeScript'] },

@@ -29,7 +29,7 @@ export default function CertEdu() {
 
   return (
     <div id="credentials" className="credentials">
-      <div className="eyebrow">05 · credentials</div>
+      <div className="eyebrow">Certifications</div>
       <h3 className="credentials__title">Certifications & education.</h3>
       <div className="cert-list">
         {certifications.map((cert, index) => (

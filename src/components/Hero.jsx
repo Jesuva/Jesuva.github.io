@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Linkedin, PenLine, Mail } from 'lucide-react';
 import { profile } from '../data/content';
-import StatusPanel from './StatusPanel';
 
 function useTypewriter(words, { typeSpeed = 55, deleteSpeed = 30, pause = 1600 } = {}) {
   const [index, setIndex] = useState(0);
@@ -46,8 +45,8 @@ export default function Hero({ onOpenSystem }) {
 
   return (
     <section id="top" className="hero">
-      <div className="container hero__grid">
-        <div>
+      <div className="container">
+        <div className="hero__grid">
           <motion.span className="hero__kicker" variants={fadeUp} initial="hidden" animate="show" custom={0}>
             <span aria-hidden="true">$</span> whoami — open to new challenges
           </motion.span>
@@ -90,14 +89,6 @@ export default function Hero({ onOpenSystem }) {
             </a>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-        >
-          <StatusPanel onOpen={onOpenSystem} />
-        </motion.div>
       </div>
 
       <div className="scroll-cue">

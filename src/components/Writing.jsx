@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { articles, profile } from '../data/content';
+import { layer } from '../data/layers';
 import { useReveal } from '../hooks/useReveal';
 import SectionHeading from './SectionHeading';
 
@@ -41,9 +42,9 @@ export default function Writing() {
     <section id="writing" className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="04 · writing"
+          eyebrow={layer('writing').eyebrow}
           title="I write when a system teaches me something."
-          sub="Notes from Medium — on AI, observability, and the architecture calls that actually move the needle."
+          sub="Notes on AI, observability, and architecture."
         />
 
         <div className="article-list">

@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { experience } from '../data/content';
+import { layer } from '../data/layers';
 import { useReveal } from '../hooks/useReveal';
 import SectionHeading from './SectionHeading';
 
 function TimelineItem({ job, index }) {
   const [ref, visible] = useReveal();
-  const [open, setOpen] = useState(job.current);
-  const [lead, ...rest] = job.bullets;
-  const shown = open ? job.bullets : [lead];
 
   return (
-    <div
+    <article
       ref={ref}
       data-visible={visible}
       className="timeline__item reveal"
@@ -27,32 +25,20 @@ function TimelineItem({ job, index }) {
       </p>
       <p className="timeline__summary">{job.summary}</p>
       <div className="timeline__bullets">
-        {shown.map((b) => (
-          <p className="timeline__bullet" key={b.slice(0, 24)}>
-            {b}
+        {job.bullets.map((bullet) => (
+          <p className="timeline__bullet" key={bullet.slice(0, 32)}>
+            {bullet}
           </p>
         ))}
       </div>
-      {open && (
-        <div className="timeline__tags">
-          {job.tech.map((t) => (
-            <span className="tag" key={t}>
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-      {!job.current && rest.length > 0 && (
-        <button
-          type="button"
-          className="timeline__more"
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? 'Show less' : `Show ${rest.length} more`}
-        </button>
-      )}
-    </div>
+      <div className="timeline__tags">
+        {job.tech.map((tech) => (
+          <span className="tag" key={tech}>
+            {tech}
+          </span>
+        ))}
+      </div>
+    </article>
   );
 }
 
@@ -66,9 +52,8 @@ export default function Experience() {
       const node = lineWrapRef.current;
       if (!node) return;
       const rect = node.getBoundingClientRect();
-      const viewportH = window.innerHeight;
       const total = rect.height;
-      const traveled = Math.min(Math.max(viewportH * 0.75 - rect.top, 0), total);
+      const traveled = Math.min(Math.max(window.innerHeight * 0.62 - rect.top, 0), total);
       setFill(total > 0 ? traveled / total : 0);
     };
 
@@ -94,17 +79,17 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="03 · experience"
+          eyebrow={layer('experience').eyebrow}
           title="Where the last five years went."
-          sub="Chronological — the roles that shaped how I think about systems. Company names withheld."
+          sub="Roles in order, newest first. Company names withheld."
         />
 
         <div className="timeline" ref={lineWrapRef}>
-          <div className="timeline__line">
+          <div className="timeline__line" aria-hidden="true">
             <div className="timeline__line-fill" style={{ '--fill': fill }} />
           </div>
-          {experience.map((job, i) => (
-            <TimelineItem job={job} index={i} key={job.id} />
+          {experience.map((job, index) => (
+            <TimelineItem job={job} index={index} key={job.id} />
           ))}
         </div>
       </div>

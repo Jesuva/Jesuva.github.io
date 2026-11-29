@@ -1,15 +1,7 @@
-import { Component, lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense } from 'react';
+import SceneBoundary from './SceneBoundary';
 
 const HeroScene = lazy(() => import('./HeroScene.jsx'));
-
-function hasWebGL() {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(window.WebGLRenderingContext && (canvas.getContext('webgl2') || canvas.getContext('webgl')));
-  } catch {
-    return false;
-  }
-}
 
 function StaticFabric() {
   return (
@@ -41,34 +33,12 @@ function StaticFabric() {
   );
 }
 
-class SceneBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { failed: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    if (this.state.failed) return <StaticFabric />;
-    return this.props.children;
-  }
-}
-
-export default function HeroFabric() {
-  const [mode, setMode] = useState('static');
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setMode(!reduce && hasWebGL() ? 'webgl' : 'static');
-  }, []);
-
+export default function HeroFabric({ live = true, mode = 'static' }) {
   if (mode !== 'webgl') return <StaticFabric />;
+  if (!live) return null;
 
   return (
-    <SceneBoundary>
+    <SceneBoundary fallback={<StaticFabric />}>
       <Suspense fallback={<StaticFabric />}>
         <HeroScene />
       </Suspense>

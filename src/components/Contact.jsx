@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, Linkedin, PenLine } from 'lucide-react';
 import { profile } from '../data/content';
+import { layer } from '../data/layers';
 import { useReveal } from '../hooks/useReveal';
 
 export default function Contact() {
@@ -9,7 +10,7 @@ export default function Contact() {
     <section id="contact" className="section contact">
       <div className="container reveal" ref={ref} data-visible={visible}>
         <div className="eyebrow" style={{ justifyContent: 'center' }}>
-          06 · contact
+          {layer('contact').eyebrow}
         </div>
         <h2 className="contact__heading">
           Have a system that's <span>outgrowing itself?</span>
