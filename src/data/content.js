@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Jesuva Arockiadoss S',
-  role: 'Full Stack Engineer',
+  role: 'Senior Full Stack Engineer',
   taglineWords: [
     'distributed systems',
     'event-driven architecture',
@@ -13,7 +13,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/jesuva',
   medium: 'https://medium.com/@jesuva',
   summary:
-    "I design and scale high-availability systems — the kind that stay up at 2 a.m. when 2 million messages an hour depend on it. Over the past 5+ years I've moved between frontend performance work and backend distributed systems, usually landing wherever a platform is breaking under its own growth. Lately that means pairing that systems background with AI tooling to ship faster without cutting corners.",
+    'I design and scale high-availability systems. The notifications platform behind this page moves 2 million messages a day at 99.9% uptime, next to the frontend performance work and AI tooling that keep that kind of growth shippable.',
   status: {
     label: 'OPERATIONAL',
     uptime: '99.9%',
@@ -76,8 +76,8 @@ export const experience = [
   }
 ];
 
-// Flagship systems pulled out of the experience section for a deeper,
-// metric-first look — the "what did it actually move" view.
+// Flagship systems. Featured three render first. `record` is copied from
+// the experience bullets — not a new claim.
 export const systems = [
   {
     id: 'notifications',
@@ -85,29 +85,11 @@ export const systems = [
     org: 'High-Growth SaaS Platform',
     description:
       'Platform-wide, event-driven notification infrastructure — the shared backbone 4+ applications now send through.',
+    record:
+      'Architected a platform-wide Notifications Service, defining event-driven architecture and REST APIs adopted across 4+ applications — scaled to 2M+ messages/day at 99.9% uptime.',
     metric: '2M+',
     metricLabel: 'messages / day at 99.9% uptime',
     tags: ['Event-driven', 'REST API', 'NestJS', 'Redis']
-  },
-  {
-    id: 'migration-agent',
-    name: 'AI Migration Agent',
-    org: 'High-Growth SaaS Platform',
-    description:
-      'An AI-assisted tool that automates Web Component \u2192 Nuxt migrations, handling the repetitive translation work.',
-    metric: '~60%',
-    metricLabel: 'less migration effort',
-    tags: ['LLM Integration', 'Tooling', 'Nuxt']
-  },
-  {
-    id: 'perf-overhaul',
-    name: 'Frontend Performance Overhaul',
-    org: 'High-Growth SaaS Platform',
-    description:
-      'Systematic pass on bundle size, render-blocking assets and code-splitting across the client platform.',
-    metric: '26 \u2192 72',
-    metricLabel: 'Lighthouse score (+177%)',
-    tags: ['Performance', 'Vite', 'Webpack']
   },
   {
     id: 'infra-stability',
@@ -115,9 +97,35 @@ export const systems = [
     org: 'High-Growth SaaS Platform',
     description:
       'Root-caused Kubernetes, Redis and memory-leak issues that were driving repeated production restarts.',
+    record:
+      'Resolved Kubernetes, Redis and infrastructure bottlenecks, cutting production server restarts by 91% (71 → 6/week).',
     metric: '91%',
-    metricLabel: 'fewer restarts (71 \u2192 6/week)',
+    metricLabel: 'fewer restarts (71 → 6/week)',
     tags: ['Kubernetes', 'Redis', 'Observability']
+  },
+  {
+    id: 'perf-overhaul',
+    name: 'Frontend Performance Overhaul',
+    org: 'High-Growth SaaS Platform',
+    description:
+      'Systematic pass on bundle size, render-blocking assets and code-splitting across the client platform.',
+    record:
+      'Improved frontend performance: Lighthouse score 26 → 72 (+177%), bundle size 2MB → 650KB (-68%).',
+    metric: '26 → 72',
+    metricLabel: 'Lighthouse score (+177%)',
+    tags: ['Performance', 'Vite', 'Webpack']
+  },
+  {
+    id: 'migration-agent',
+    name: 'AI Migration Agent',
+    org: 'High-Growth SaaS Platform',
+    description:
+      'An AI-assisted tool that automates Web Component → Nuxt migrations, handling the repetitive translation work.',
+    record:
+      'Built an AI-powered migration agent that cut Web Component → Nuxt migration effort by ~60%.',
+    metric: '~60%',
+    metricLabel: 'less migration effort',
+    tags: ['LLM Integration', 'Tooling', 'Nuxt']
   },
   {
     id: 'youtube-lms',
@@ -125,6 +133,8 @@ export const systems = [
     org: 'EdTech Platform',
     description:
       'Turned a passive video library into an interactive learning surface, from data flow design to rollout.',
+    record:
+      'Increased LMS user engagement by 60% by architecting a YouTube API integration end-to-end, from data flow design through QA and rollout.',
     metric: '+60%',
     metricLabel: 'LMS engagement',
     tags: ['REST API', 'Product', 'LMS']
@@ -135,11 +145,15 @@ export const systems = [
     org: 'EdTech Platform',
     description:
       'Shared component libraries across product lines, enabling independent deploys and cutting release cycles.',
+    record:
+      'Designed a Microfrontend architecture with shared component libraries, enabling independent deployment across product lines.',
     metric: '3+',
     metricLabel: 'product lines unified',
     tags: ['Microfrontends', 'React', 'Design Systems']
   }
 ];
+
+export const FEATURED_COUNT = 3;
 
 export const skills = [
   { category: 'Languages', items: ['Java', 'JavaScript', 'TypeScript'] },

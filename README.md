@@ -3,7 +3,7 @@
 
 
 # Jesuva Arockiadoss S
-### Full Stack Engineer — distributed systems, event-driven architecture, high-availability platforms
+### Senior Full Stack Engineer — distributed systems, event-driven architecture, high-availability platforms
 
 [![Portfolio](https://img.shields.io/badge/portfolio-jesuva.github.io-5EEAD4?style=for-the-badge&logo=vercel&logoColor=black)](https://jesuva.github.io)
 [![Résumé](https://img.shields.io/badge/résumé-download_PDF-f5a623?style=for-the-badge&logo=readdotcv&logoColor=black)](https://jesuva.github.io/Jesuva_Arockiadoss_Resume.pdf)
@@ -16,7 +16,7 @@
 ## 👋 about me
 
 I design and scale high-availability systems — the kind that stay up at
-2 a.m. when 2 million messages an hour depend on it. Over the past 5+ years
+2 a.m. when 2 million messages a day depend on it. Over the past 5+ years
 I've moved between frontend performance work and backend distributed
 systems, usually landing wherever a platform is breaking under its own
 growth. Lately that means pairing that systems background with AI tooling

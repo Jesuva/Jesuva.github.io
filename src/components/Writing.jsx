@@ -41,7 +41,7 @@ export default function Writing() {
     <section id="writing" className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="06 · writing"
+          eyebrow="04 · writing"
           title="I write when a system teaches me something."
           sub="Notes from Medium — on AI, observability, and the architecture calls that actually move the needle."
         />

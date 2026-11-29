@@ -3,10 +3,11 @@ import { profile } from '../data/content';
 
 const SECTIONS = [
   { id: 'about', label: 'about', hint: 'who I am' },
-  { id: 'experience', label: 'experience', hint: 'career timeline' },
   { id: 'systems', label: 'systems', hint: 'flagship builds' },
-  { id: 'skills', label: 'stack', hint: 'tools & languages' },
+  { id: 'experience', label: 'experience', hint: 'career timeline' },
   { id: 'writing', label: 'writing', hint: 'notes on medium' },
+  { id: 'skills', label: 'stack', hint: 'tools & languages' },
+  { id: 'credentials', label: 'credentials', hint: 'certs & school' },
   { id: 'contact', label: 'contact', hint: 'say hello' }
 ];
 
@@ -103,6 +104,8 @@ export default function Nav() {
       window.location.href = `mailto:${profile.email}`;
     } else if (cmd.id === 'linkedin') {
       window.open(profile.linkedin, '_blank', 'noopener');
+    } else if (cmd.id === 'resume') {
+      window.location.href = '/Jesuva_Arockiadoss_Resume.pdf';
     }
     setOpen(false);
   };
@@ -126,23 +129,26 @@ export default function Nav() {
 
   return (
     <div className="term-nav-wrap" ref={wrapRef}>
-      <button
-        type="button"
-        className={`term-nav ${open ? 'term-nav--open' : ''}`}
-        onClick={() => setOpen(true)}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label="Open section navigation"
-      >
-        {!open ? (
+      {!open ? (
+        <button
+          type="button"
+          className="term-nav"
+          onClick={() => setOpen(true)}
+          aria-haspopup="listbox"
+          aria-expanded={false}
+          aria-label="Jump to a section"
+        >
           <span className="term-nav__prompt">
             <span className="term-nav__user">guest@jesuva</span>
             <span className="term-nav__sep">:</span>
             <span className="term-nav__path">~/{activeSection?.label ?? 'about'}</span>
             <span className="term-nav__dollar">$</span>
             <span className="term-nav__cursor" aria-hidden="true" />
+            <kbd className="term-nav__kbd">⌘K</kbd>
           </span>
-        ) : (
+        </button>
+      ) : (
+        <div className="term-nav term-nav--open">
           <span className="term-nav__prompt">
             <span className="term-nav__sep">cd</span>
             <span className="term-nav__path">~/</span>
@@ -156,13 +162,17 @@ export default function Nav() {
               autoComplete="off"
               placeholder="jump to..."
               aria-label="Jump to section"
+              role="combobox"
+              aria-expanded
+              aria-controls="term-menu"
+              aria-autocomplete="list"
             />
           </span>
-        )}
-      </button>
+        </div>
+      )}
 
       {open && (
-        <div className="term-menu" role="listbox">
+        <div className="term-menu" id="term-menu" role="listbox">
           {filtered.length === 0 && (
             <div className="term-menu__empty">no match — try "systems" or "resume"</div>
           )}

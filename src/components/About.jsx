@@ -4,8 +4,8 @@ import SectionHeading from './SectionHeading';
 
 const FACTS = [
   { label: 'Experience', value: '5+ years' },
-  { label: 'Current role', value: 'SDE II @ High-Growth SaaS Platform' },
-  { label: 'Focus', value: 'Full Stack · Tech writer · AI Engineering' },
+  { label: 'Current role', value: 'Senior Full Stack Engineer' },
+  { label: 'Focus', value: 'Distributed systems · AI tooling' },
   { label: 'Location', value: profile.location },
   { label: 'Remote', value: 'Yes — fully remote track record' }
 ];
@@ -17,18 +17,14 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <SectionHeading
-          eyebrow="01 · about"
-          title="I make growing systems stop breaking."
-        />
+        <SectionHeading eyebrow="01 · about" title="I make growing systems stop breaking." />
 
         <div className="about__grid">
           <p ref={textRef} data-visible={textVisible} className="reveal about__text">
-            <strong>{profile.summary}</strong> Most of my work sits at the intersection
-            of reliability and speed — keeping a notification pipeline healthy at
-            two million messages a day, or shaving a Lighthouse score back up after
-            a platform outgrew its own frontend. I care less about the label on the
-            ticket and more about whether the system holds under real traffic.
+            Most of my work sits at the intersection of reliability and speed — a notification
+            pipeline at two million messages a day, or a Lighthouse score pulled back up after a
+            platform outgrew its frontend. I care less about the label on the ticket and more about
+            whether the system holds under real traffic.
           </p>
 
           <div ref={factsRef} data-visible={factsVisible} className="reveal about__facts" style={{ '--reveal-delay': '120ms' }}>

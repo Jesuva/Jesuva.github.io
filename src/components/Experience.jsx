@@ -5,6 +5,9 @@ import SectionHeading from './SectionHeading';
 
 function TimelineItem({ job, index }) {
   const [ref, visible] = useReveal();
+  const [open, setOpen] = useState(job.current);
+  const [lead, ...rest] = job.bullets;
+  const shown = open ? job.bullets : [lead];
 
   return (
     <div
@@ -24,19 +27,31 @@ function TimelineItem({ job, index }) {
       </p>
       <p className="timeline__summary">{job.summary}</p>
       <div className="timeline__bullets">
-        {job.bullets.map((b) => (
+        {shown.map((b) => (
           <p className="timeline__bullet" key={b.slice(0, 24)}>
             {b}
           </p>
         ))}
       </div>
-      <div className="timeline__tags">
-        {job.tech.map((t) => (
-          <span className="tag" key={t}>
-            {t}
-          </span>
-        ))}
-      </div>
+      {open && (
+        <div className="timeline__tags">
+          {job.tech.map((t) => (
+            <span className="tag" key={t}>
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+      {!job.current && rest.length > 0 && (
+        <button
+          type="button"
+          className="timeline__more"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? 'Show less' : `Show ${rest.length} more`}
+        </button>
+      )}
     </div>
   );
 }
@@ -79,9 +94,9 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="02 · experience"
+          eyebrow="03 · experience"
           title="Where the last five years went."
-          sub="Chronological, warts and all — the roles that shaped how I think about systems."
+          sub="Chronological — the roles that shaped how I think about systems. Company names withheld."
         />
 
         <div className="timeline" ref={lineWrapRef}>

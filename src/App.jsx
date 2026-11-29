@@ -1,29 +1,36 @@
+import { useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
-import NetworkBackground from './components/NetworkBackground';
+import HeroFabric from './components/HeroFabric';
 import About from './components/About';
 import Experience from './components/Experience';
 import Systems from './components/Systems';
 import Skills from './components/Skills';
-import CertEdu from './components/CertEdu';
 import Writing from './components/Writing';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [openSystem, setOpenSystem] = useState(null);
+  const [skillFocus, setSkillFocus] = useState(null);
+
+  const openNotifications = () => {
+    setOpenSystem('notifications');
+    document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <>
-      <NetworkBackground />
+      <HeroFabric />
       <div className="grain-overlay" />
       <Nav />
       <main className="main-content">
-        <Hero />
+        <Hero onOpenSystem={openNotifications} />
         <About />
+        <Systems openId={openSystem} onToggle={setOpenSystem} skillFocus={skillFocus} />
         <Experience />
-        <Systems />
-        <Skills />
-        <CertEdu />
         <Writing />
+        <Skills onFocus={setSkillFocus} />
         <Contact />
       </main>
       <Footer />

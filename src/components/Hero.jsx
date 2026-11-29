@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Linkedin, PenLine, Mail } from 'lucide-react';
+import { Linkedin, PenLine, Mail } from 'lucide-react';
 import { profile } from '../data/content';
 import StatusPanel from './StatusPanel';
 
@@ -41,9 +41,8 @@ const fadeUp = {
   show: (delay = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay } })
 };
 
-export default function Hero() {
+export default function Hero({ onOpenSystem }) {
   const typed = useTypewriter(profile.taglineWords);
-  const maxTaglineLen = Math.max(...profile.taglineWords.map((w) => w.length));
 
   return (
     <section id="top" className="hero">
@@ -54,14 +53,13 @@ export default function Hero() {
           </motion.span>
 
           <motion.h1 className="hero__name" variants={fadeUp} initial="hidden" animate="show" custom={0.08}>
-            {profile.name.split(' ')[0]} <span className="hero__name-accent">{profile.name.split(' ').slice(1).join(' ')}</span>
+            {profile.name}
           </motion.h1>
 
           <motion.div className="hero__role-row" variants={fadeUp} initial="hidden" animate="show" custom={0.16}>
             <span className="hero__role-label">{profile.role}</span>
-            <span>building</span>
-            <span className="hero__typed" style={{ '--typed-ch': maxTaglineLen }}>
-              {typed}
+            <span className="hero__craft">
+              building <span className="hero__typed">{typed}</span>
               <span className="hero__cursor" aria-hidden="true" />
             </span>
           </motion.div>
@@ -71,16 +69,12 @@ export default function Hero() {
           </motion.p>
 
           <motion.div className="hero__actions" variants={fadeUp} initial="hidden" animate="show" custom={0.32}>
-            <a
-              className="btn btn--primary"
-              href="#systems"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              View the work
+            <a className="btn btn--primary" href="/Jesuva_Arockiadoss_Resume.pdf" download>
+              Download résumé
             </a>
+            <button type="button" className="btn btn--ghost" onClick={onOpenSystem}>
+              View the system
+            </button>
           </motion.div>
 
           <motion.div className="hero__social" variants={fadeUp} initial="hidden" animate="show" custom={0.4}>
@@ -101,7 +95,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
         >
-          <StatusPanel />
+          <StatusPanel onOpen={onOpenSystem} />
         </motion.div>
       </div>
 
