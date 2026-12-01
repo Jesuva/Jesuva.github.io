@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Linkedin, PenLine, Mail } from 'lucide-react';
 import { profile } from '../data/content';
+import { useCountUp } from '../hooks/useCountUp';
+import { useMagnetic } from '../hooks/useMagnetic';
+import { useReveal } from '../hooks/useReveal';
 
 function useTypewriter(words, { typeSpeed = 55, deleteSpeed = 30, pause = 1600 } = {}) {
   const [index, setIndex] = useState(0);
@@ -35,49 +37,140 @@ function useTypewriter(words, { typeSpeed = 55, deleteSpeed = 30, pause = 1600 }
   return text;
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
-  show: (delay = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay } })
-};
+const PROOFS = [
+  {
+    id: 'messages',
+    label: 'messages / day',
+    hint: 'notifications backbone',
+    systemId: 'notifications',
+    kind: 'million'
+  },
+  {
+    id: 'uptime',
+    label: 'uptime held',
+    hint: 'production path',
+    systemId: 'notifications',
+    kind: 'uptime'
+  },
+  {
+    id: 'lighthouse',
+    label: 'Lighthouse lift',
+    hint: '26 → 72',
+    systemId: 'perf-overhaul',
+    kind: 'lighthouse'
+  }
+];
 
-export default function Hero({ onOpenSystem }) {
+function ProofCell({ proof, onOpen, start }) {
+  const magnetic = useMagnetic(0.18);
+  const millions = useCountUp(2, { duration: 1100, start });
+  const lighthouse = useCountUp(72, { duration: 1400, start });
+
+  let value = '99.9%';
+  if (proof.kind === 'million') value = `${millions}M+`;
+  if (proof.kind === 'lighthouse') value = `${lighthouse}`;
+
+  return (
+    <button
+      ref={magnetic}
+      type="button"
+      className="hero-proof__cell"
+      onClick={() => onOpen(proof.systemId)}
+    >
+      <span className="hero-proof__value">
+        {proof.kind === 'lighthouse' ? (
+          <>
+            <span className="hero-proof__was">26</span>
+            <span className="hero-proof__arrow" aria-hidden="true">
+              →
+            </span>
+            {value}
+          </>
+        ) : (
+          value
+        )}
+      </span>
+      <span className="hero-proof__label">{proof.label}</span>
+      <span className="hero-proof__hint">{proof.hint}</span>
+    </button>
+  );
+}
+
+function MagneticBtn({ className, children, ...props }) {
+  const ref = useMagnetic(0.22);
+  const Tag = props.href ? 'a' : 'button';
+  return (
+    <Tag ref={ref} className={`magnetic ${className || ''}`} {...props}>
+      {children}
+    </Tag>
+  );
+}
+
+function ProofStrip({ onOpen }) {
+  const [ref, visible] = useReveal();
+
+  return (
+    <div ref={ref} className="hero-proof" data-enter="curtain" data-visible={visible ? 'true' : 'false'}>
+      <div className="hero-proof__kicker">
+        <span className="hero-proof__live" aria-hidden="true" />
+        live proof
+      </div>
+      <div className="hero-proof__grid">
+        {PROOFS.map((proof) => (
+          <ProofCell key={proof.id} proof={proof} onOpen={onOpen} start={visible} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Hero({ onOpenSystem, onOpenSystemById }) {
   const typed = useTypewriter(profile.taglineWords);
 
   return (
     <section id="top" className="hero">
       <div className="container">
         <div className="hero__grid">
-          <motion.span className="hero__kicker" variants={fadeUp} initial="hidden" animate="show" custom={0}>
+          <span className="hero__kicker hero-arrive" style={{ '--hero-delay': '0ms' }}>
             <span aria-hidden="true">$</span> whoami — open to new challenges
-          </motion.span>
+          </span>
 
-          <motion.h1 className="hero__name" variants={fadeUp} initial="hidden" animate="show" custom={0.08}>
-            {profile.name}
-          </motion.h1>
+          <h1 className="hero__name hero__name--words hero-arrive" style={{ '--hero-delay': '80ms' }}>
+            {profile.name.split(/\s+/).map((word, index) => (
+              <span className="word-mask" key={`${word}-${index}`} style={{ '--i': index }}>
+                <span className="word-mask__inner">{word}</span>
+                {index < profile.name.split(/\s+/).length - 1 ? '\u00A0' : null}
+              </span>
+            ))}
+          </h1>
 
-          <motion.div className="hero__role-row" variants={fadeUp} initial="hidden" animate="show" custom={0.16}>
+          <div className="hero__role-row hero-arrive" style={{ '--hero-delay': '160ms' }}>
             <span className="hero__role-label">{profile.role}</span>
             <span className="hero__craft">
               <span className="hero__craft-kicker">building</span>
               <span className="hero__typed">{typed}</span>
               <span className="hero__cursor" aria-hidden="true" />
             </span>
-          </motion.div>
+          </div>
 
-          <motion.p className="hero__summary" variants={fadeUp} initial="hidden" animate="show" custom={0.24}>
+          <p className="hero__summary hero-arrive" style={{ '--hero-delay': '240ms' }}>
             {profile.summary}
-          </motion.p>
+          </p>
 
-          <motion.div className="hero__actions" variants={fadeUp} initial="hidden" animate="show" custom={0.32}>
-            <a className="btn btn--primary" href="/Jesuva_Arockiadoss_Resume.pdf" download>
+          <div className="hero__actions hero-arrive" style={{ '--hero-delay': '320ms' }}>
+            <MagneticBtn className="btn btn--primary" href="/Jesuva_Arockiadoss_Resume.pdf" download>
               Download résumé
-            </a>
-            <button type="button" className="btn btn--ghost" onClick={onOpenSystem}>
+            </MagneticBtn>
+            <MagneticBtn type="button" className="btn btn--ghost" onClick={onOpenSystem}>
               View the system
-            </button>
-          </motion.div>
+            </MagneticBtn>
+          </div>
 
-          <motion.div className="hero__social" variants={fadeUp} initial="hidden" animate="show" custom={0.4}>
+          <div className="hero-arrive" style={{ '--hero-delay': '400ms' }}>
+            <ProofStrip onOpen={onOpenSystemById || onOpenSystem} />
+          </div>
+
+          <div className="hero__social hero-arrive" style={{ '--hero-delay': '480ms' }}>
             <a className="hero__social-link" href={`mailto:${profile.email}`}>
               <Mail size={14} /> {profile.email}
             </a>
@@ -87,7 +180,7 @@ export default function Hero({ onOpenSystem }) {
             <a className="hero__social-link" href={profile.medium} target="_blank" rel="noreferrer">
               <PenLine size={14} /> Medium
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
 

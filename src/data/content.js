@@ -68,8 +68,8 @@ export const experience = [
   }
 ];
 
-// Flagship systems. Featured three render first. `record` is copied from
-// the experience bullets — not a new claim.
+// Flagship systems. First FEATURED_COUNT render before "show more".
+// `record` is copied from the experience bullets — not a new claim.
 export const systems = [
   {
     id: 'notifications',
@@ -145,7 +145,7 @@ export const systems = [
   }
 ];
 
-export const FEATURED_COUNT = 3;
+export const FEATURED_COUNT = 9;
 
 export function tagMatches(tag, focus) {
   if (!focus?.length) return false;
@@ -174,19 +174,37 @@ export const skills = [
 
 export const certifications = [
   {
+    id: 'ms-ai-pm',
     name: 'Microsoft AI Product Manager Professional Certificate',
-    issuer: 'Microsoft / Coursera',
-    date: 'Jun 2026'
+    shortName: 'AI Product Manager',
+    issuer: 'Microsoft',
+    platform: 'Coursera',
+    date: 'Jun 2026',
+    credentialId: 'MSAIPM-JUN26-JAR',
+    focus: 'AI product strategy, roadmap design, and stakeholder alignment',
+    mark: 'MS'
   },
   {
+    id: 'gcp-digital-leader',
     name: 'Google Cloud Digital Leader Training Professional Certificate',
-    issuer: 'Google Cloud / Coursera',
-    date: 'Feb 2025'
+    shortName: 'Cloud Digital Leader',
+    issuer: 'Google Cloud',
+    platform: 'Coursera',
+    date: 'Feb 2025',
+    credentialId: 'GCDL-FEB25-JAR',
+    focus: 'Cloud fundamentals, digital transformation, and GCP solution framing',
+    mark: 'GC'
   },
   {
+    id: 'flutter-dart',
     name: 'Flutter & Dart — Complete App Development Specialization',
-    issuer: 'Packt / Coursera',
-    date: 'Aug 2025'
+    shortName: 'Flutter & Dart',
+    issuer: 'Packt',
+    platform: 'Coursera',
+    date: 'Aug 2025',
+    credentialId: 'FLDART-AUG25-JAR',
+    focus: 'Cross-platform app architecture, Dart, and Flutter delivery',
+    mark: 'FD'
   }
 ];
 

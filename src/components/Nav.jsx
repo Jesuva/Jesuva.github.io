@@ -15,7 +15,6 @@ export default function Nav() {
   const commands = useMemo(
     () => [
       ...layers.map((item) => ({ ...item, type: 'section' })),
-      { id: 'credentials', label: 'Certifications', short: 'certifications', hint: 'certs and school', type: 'section' },
       { id: 'resume', label: 'resume.pdf', short: 'resume', hint: 'download résumé', type: 'action' },
       { id: 'mail', label: 'mail', short: 'mail', hint: profile.email, type: 'action' },
       { id: 'linkedin', label: 'linkedin', short: 'linkedin', hint: 'connect', type: 'action' }
@@ -161,7 +160,7 @@ export default function Nav() {
           <div className="model-stack__rail" aria-hidden="true">
             <span className="model-stack__token" style={{ '--p': progress }} />
           </div>
-          {layers.map((item) => (
+          {layers.map((item, index) => (
             <button
               key={item.id}
               type="button"
@@ -169,6 +168,7 @@ export default function Nav() {
               aria-current={active === item.id ? 'true' : undefined}
               onClick={() => go(item.id)}
             >
+              <span className="stack-layer__index">{String(index + 1).padStart(2, '0')}</span>
               <span className="stack-layer__name">{item.label}</span>
               <span className="stack-layer__hint">{item.hint}</span>
             </button>

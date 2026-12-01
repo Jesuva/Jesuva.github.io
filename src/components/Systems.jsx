@@ -9,19 +9,33 @@ function SystemCard({ system, index, open, dim, quiet, match, onToggle, skillFoc
   const panelId = `${system.id}-story`;
 
   const handleMouseMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    const node = event.currentTarget;
+    const rect = node.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    node.style.setProperty('--mx', `${px}px`);
+    node.style.setProperty('--my', `${py}px`);
+    const rx = ((py / rect.height) - 0.5) * -10;
+    const ry = ((px / rect.width) - 0.5) * 12;
+    node.style.setProperty('--tilt-x', `${rx.toFixed(2)}deg`);
+    node.style.setProperty('--tilt-y', `${ry.toFixed(2)}deg`);
+  };
+
+  const handleMouseLeave = (event) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0deg');
+    event.currentTarget.style.setProperty('--tilt-y', '0deg');
   };
 
   return (
     <article
       id={`${system.id}-card`}
       ref={ref}
-      data-visible={visible}
-      className={`system-card reveal ${open ? 'system-card--open' : ''} ${dim ? 'system-card--dim' : ''} ${quiet ? 'system-card--quiet' : ''} ${match ? 'system-card--match' : ''}`}
-      style={{ '--reveal-delay': `${(index % 3) * 90}ms` }}
+      data-enter="unfold"
+      data-visible={visible ? 'true' : 'false'}
+      className={`system-card ${open ? 'system-card--open' : ''} ${dim ? 'system-card--dim' : ''} ${quiet ? 'system-card--quiet' : ''} ${match ? 'system-card--match' : ''}`}
+      style={{ '--enter-delay': `${(index % 3) * 110}ms` }}
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       onClick={() => onToggle(open ? null : system.id)}
     >
       <div className="system-card__body">
@@ -83,6 +97,7 @@ export default function Systems({ openId, onToggle, skillFocus }) {
       if (event.key === 'Escape') onToggle(null);
     };
     window.addEventListener('keydown', onKey);
+    document.getElementById(`${openId}-card`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return () => window.removeEventListener('keydown', onKey);
   }, [openId, onToggle]);
 
@@ -114,9 +129,11 @@ export default function Systems({ openId, onToggle, skillFocus }) {
           })}
         </div>
 
-        <button type="button" className="systems__more" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll}>
-          {showAll ? 'Show the flagship three' : `Show ${hiddenCount} more systems`}
-        </button>
+        {hiddenCount > 0 && (
+          <button type="button" className="systems__more" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll}>
+            {showAll ? 'Show fewer systems' : `Show ${hiddenCount} more systems`}
+          </button>
+        )}
       </div>
     </section>
   );

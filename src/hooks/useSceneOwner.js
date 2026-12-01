@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
 
+/** Section id → scene phase. One fabric, many topologies. */
 const TARGETS = [
   ['top', 'hero'],
+  ['about', 'about'],
   ['systems', 'systems'],
-  ['experience', 'experience']
+  ['skills', 'skills'],
+  ['experience', 'experience'],
+  ['writing', 'writing'],
+  ['contact', 'contact']
 ];
 
 function visibleHeight(el) {
@@ -22,8 +27,8 @@ export function useSceneOwner(enabled) {
 
     const measure = () => {
       frame = 0;
-      let best = 'none';
-      let bestPx = 80;
+      let best = null;
+      let bestPx = 72;
       TARGETS.forEach(([id, name]) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -33,7 +38,10 @@ export function useSceneOwner(enabled) {
           bestPx = px;
         }
       });
+      // Keep last phase when nothing clearly owns the viewport (avoids fabric flicker).
+      if (!best) return;
       setOwner((current) => (current === best ? current : best));
+      document.documentElement.dataset.scene = best;
     };
 
     const onScroll = () => {
@@ -48,6 +56,7 @@ export function useSceneOwner(enabled) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       if (frame) cancelAnimationFrame(frame);
+      delete document.documentElement.dataset.scene;
     };
   }, [enabled]);
 
