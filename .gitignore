@@ -18,6 +18,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Local project docs
+docs/
+
 # Test and type artifacts
 coverage
 *.tsbuildinfo
